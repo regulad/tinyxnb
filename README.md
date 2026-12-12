@@ -280,3 +280,9 @@ Both binaries also carry the Sentry SDK for .NET, under MIT; its notice ships as
 Because `Vendor/` is `.gitignore`d and fetched rather than committed, this *repository*
 distributes no Ms-PL source — only the compiled artifacts do. Full detail in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the models Claude Opus 5 and Claude Opus 5.5 was used to accelerate
+the iteration of this project.
