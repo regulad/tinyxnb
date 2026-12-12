@@ -1,9 +1,11 @@
-# Dependabot keeps every pinned version current: the projects' NuGet packages and GitHub Actions. Sentry is pinned in
+# Dependabot keeps every pinned version current: the projects' NuGet packages, GitHub Actions, and the pre-commit
+# hook's revision (.pre-commit-config.yaml). Sentry is pinned in
 # src/Diagnostics/Diagnostics.props, which the handler's and xnb2png's projects import. The
 # MonoGame decompressors XnbCore downloads are pinned in XnbCore.csproj (MonoGameRef), which Dependabot doesn't read.
 #
 # Each ecosystem gets one PR a week grouping its minor and patch updates. workflows/dependabot-auto-merge.yml has GitHub
-# merge the nuget group, and security updates, once the release workflow's build passes. These wait for a person:
+# merge the nuget and pre-commit groups, and security updates, once the release workflow's build passes. These wait for
+# a person:
 # - the actions group, since workflow changes get a review;
 # - major updates, which come as PRs of their own.
 #
@@ -38,4 +40,19 @@ updates:
       default-days: 14
     groups:
       actions:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "America/New_York"
+    cooldown:
+      default-days: 14
+    # The shared settings (regulad/.github) delete any label they don't list.
+    labels: ["dependencies"]
+    groups:
+      pre-commit:
         update-types: ["minor", "patch"]
