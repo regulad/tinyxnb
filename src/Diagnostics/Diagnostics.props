@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <!-- Sentry 6.12.1, published 2026-10-13: the newest release at least 14 days old on 2026-11-25. MIT. -->
-    <PackageReference Include="Sentry" Version="6.12.1" />
+    <PackageReference Include="Sentry" Version="6.13.0" />
     <Compile Include="$(MSBuildThisFileDirectory)SentryDiagnostics.cs" Link="SentryDiagnostics.cs" />
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
       <_Parameter1>TinyxnbVersion</_Parameter1>
